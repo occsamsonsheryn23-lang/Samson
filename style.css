@@ -1,0 +1,888 @@
+/* ============================================================
+   BASE
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   SECTION BASE — each section is full viewport height
+   ============================================================ */
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #34497e;
+}
+
+section.dark-bg {
+    background-color: #0b1120;
+}
+
+/* ============================================================
+   HEADER — sits inside each section (not fixed)
+   ============================================================ */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 8%;
+    background-color: #34497e;
+    flex-shrink: 0;
+}
+
+.dark-bg header {
+    background-color: #0b1120;
+}
+
+/* Contact section header stays same dark bg */
+.contact-section header {
+    background-color: #0b1120;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #00f2fe;
+}
+
+/* ============================================================
+   HOME SECTION
+   ============================================================ */
+
+#home {
+    background-color: #34497e;
+}
+
+.home-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    padding: 0 8% 60px;
+    gap: 2rem;
+}
+
+.home-content {
+    flex: 1;
+    max-width: 540px;
+    text-align: left;
+}
+
+.home-content h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.home-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+.home-content > p {
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+/* Socials */
+.socials {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    margin-top: 4px;
+}
+
+.socials span {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.socials span:hover {
+    background: #00f2fe;
+    border-color: #00f2fe;
+}
+
+/* Home image */
+.home-img {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.glow-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    height: 340px;
+    background: #00f2fe;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.75;
+}
+
+.home-img img {
+    width: 300px;
+    height: 340px;
+    object-fit: cover;
+    object-position: top;
+    position: relative;
+    z-index: 2;
+    border-radius: 50% 50% 45% 45%;
+}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+
+#about {
+    background-color: #0b1120;
+}
+
+.about-inner {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex: 1;
+    padding: 0 8% 60px;
+}
+
+.about-img {
+    width: 280px;
+    height: 320px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.about-content {
+    text-align: left;
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.about-content h2 span {
+    color: #00f2fe;
+}
+
+.about-content p {
+    font-size: 1rem;
+    color: #fff;
+    max-width: 680px;
+    margin-bottom: 4px;
+}
+
+/* ============================================================
+   HOBBIES SECTION
+   ============================================================ */
+
+#hobbies {
+    background-color: #34497e;
+    min-height: auto;
+}
+
+#hobbies header {
+    background-color: #34497e;
+}
+
+.hobbies-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 8% 60px;
+    gap: 0;
+}
+
+.title-cyan {
+    color: #00f2fe;
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Cards */
+.card-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+}
+
+.card {
+    background-color: #0b1120;
+    padding: 30px 28px;
+    border-radius: 14px;
+    flex: 1;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+/* ============================================================
+   EDUCATION SECTION
+   ============================================================ */
+
+#education {
+    background-color: #0b1120;
+    min-height: 100vh;
+}
+
+.edu-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 40px 8% 60px;
+}
+
+.edu-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.edu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.edu-item img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    background: #fff;
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.edu-item p {
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 500;
+}
+
+.edu-extra p {
+    text-align: center;
+    margin-top: 10px;
+    color: #ccc;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+
+#skills {
+    background-color: #34497e;
+    min-height: 100vh;
+}
+
+#skills header {
+    background-color: #34497e;
+}
+
+.skills-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 40px 8% 60px;
+}
+
+.skill-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 60%;
+    max-width: 620px;
+}
+
+.skill-item {
+    background-color: #0b1120;
+    padding: 18px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-align: center;
+    color: #fff;
+    transition: transform 0.3s;
+}
+
+.skill-item:hover {
+    transform: translateY(-3px);
+}
+
+.skills-extra {
+    margin-top: 16px;
+}
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+
+.contact-section {
+    background-color: #0b1120;
+    min-height: auto;
+}
+
+.contact-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 60px 8%;
+}
+
+.contact-inner h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 50px;
+}
+
+.contact-inner h2 span {
+    color: #00f2fe;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-info span {
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.contact-info p {
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* ============================================================
+   BUTTON
+   ============================================================ */
+
+.btn {
+    display: inline-block;
+    background: #00f2fe;
+    color: #000;
+    padding: 13px 38px;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 28px;
+    box-shadow: 0 4px 18px rgba(0, 242, 254, 0.4);
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+    background: #00c8d4;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    margin-top: 0;
+}
+
+.hobbies-btn {
+    margin-top: 28px;
+}
+
+/* ============================================================
+   PURE CSS SEE MORE TOGGLE (no JavaScript)
+   ============================================================ */
+
+/* Hide the checkbox itself */
+.see-more-check {
+    display: none;
+}
+
+/* Hide the extra content by default */
+.see-more-content {
+    display: none;
+}
+
+/* Show content when checkbox is checked */
+.see-more-check:checked + .see-more-content {
+    display: block;
+    animation: fadeInUp 0.35s ease;
+}
+
+/* Hobbies extra — flex layout when revealed */
+.see-more-check:checked + .hobbies-extra {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+    animation: fadeInUp 0.35s ease;
+}
+
+/* Skills extra — flex column when revealed */
+.see-more-check:checked + .skills-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 60%;
+    max-width: 620px;
+    margin-top: 16px;
+    animation: fadeInUp 0.35s ease;
+}
+
+/* Label acts as button */
+.see-more-label {
+    display: inline-block;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   FOOTER STRIP (blue strip visible below contact in design)
+   ============================================================ */
+
+.footer-strip {
+    background-color: #34497e;
+    height: 80px;
+}
+
+/* ============================================================
+   SECTION NAVIGATION BUTTONS
+   ============================================================ */
+
+.section-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 8% 36px;
+    flex-shrink: 0;
+}
+
+.section-nav-btn {
+    display: inline-block;
+    padding: 11px 32px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.next-btn {
+    background: #00f2fe;
+    color: #000;
+    box-shadow: 0 4px 18px rgba(0, 242, 254, 0.4);
+}
+
+.next-btn:hover {
+    background: #00c8d4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(0, 242, 254, 0.55);
+}
+
+.prev-btn {
+    background: transparent;
+    color: #00f2fe;
+    border: 2px solid #00f2fe;
+    box-shadow: none;
+}
+
+.prev-btn:hover {
+    background: rgba(0, 242, 254, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* ── Tablet: 768px – 900px ── */
+@media (max-width: 900px) {
+
+    /* Header */
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 20px 5%;
+    }
+
+    nav ul {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Home */
+    .home-inner {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 30px 5% 50px;
+        align-items: center;
+    }
+
+    .home-content {
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .home-content h1 {
+        font-size: 2.4rem;
+    }
+
+    .socials {
+        justify-content: center;
+    }
+
+    .home-img {
+        width: 240px;
+        height: 240px;
+    }
+
+    .home-img img {
+        width: 190px;
+        height: 220px;
+    }
+
+    .glow-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    /* About */
+    .about-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 5% 50px;
+        gap: 30px;
+    }
+
+    .about-img {
+        width: 200px;
+        height: 230px;
+    }
+
+    .about-content p {
+        margin: 0 auto 4px;
+    }
+
+    /* Hobbies */
+    .hobbies-inner {
+        padding: 30px 5% 50px;
+    }
+
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .see-more-check:checked + .hobbies-extra {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Education */
+    .edu-inner {
+        padding: 30px 5% 50px;
+    }
+
+    .edu-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    /* Skills */
+    .skills-inner {
+        padding: 30px 5% 50px;
+    }
+
+    .skill-bars {
+        width: 90%;
+        max-width: 100%;
+    }
+
+    .see-more-check:checked + .skills-extra {
+        width: 90%;
+        max-width: 100%;
+    }
+
+    .title-cyan {
+        font-size: 2rem;
+    }
+
+    /* Contact */
+    .contact-inner {
+        padding: 40px 5%;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* ── Mobile: up to 480px ── */
+@media (max-width: 480px) {
+
+    header {
+        padding: 16px 4%;
+        gap: 10px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    /* Home */
+    .home-inner {
+        padding: 20px 4% 40px;
+    }
+
+    .home-content h3 {
+        font-size: 0.95rem;
+    }
+
+    .home-content h1 {
+        font-size: 1.9rem;
+    }
+
+    .home-content > p {
+        font-size: 0.9rem;
+    }
+
+    .home-img {
+        width: 190px;
+        height: 190px;
+    }
+
+    .home-img img {
+        width: 150px;
+        height: 175px;
+    }
+
+    .glow-circle {
+        width: 175px;
+        height: 175px;
+    }
+
+    /* About */
+    .about-inner {
+        padding: 20px 4% 40px;
+    }
+
+    .about-content h2 {
+        font-size: 2rem;
+    }
+
+    .about-content p {
+        font-size: 0.9rem;
+    }
+
+    .about-img {
+        width: 160px;
+        height: 185px;
+    }
+
+    /* Hobbies */
+    .hobbies-inner {
+        padding: 20px 4% 40px;
+    }
+
+    .title-cyan {
+        font-size: 1.7rem;
+        margin-bottom: 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h4 {
+        font-size: 0.95rem;
+    }
+
+    .card p {
+        font-size: 0.85rem;
+    }
+
+    /* Education */
+    .edu-inner {
+        padding: 20px 4% 40px;
+    }
+
+    .edu-item img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .edu-item p {
+        font-size: 0.9rem;
+    }
+
+    /* Skills */
+    .skills-inner {
+        padding: 20px 4% 40px;
+    }
+
+    .skill-bars {
+        width: 100%;
+    }
+
+    .see-more-check:checked + .skills-extra {
+        width: 100%;
+    }
+
+    .skill-item {
+        font-size: 1.05rem;
+        padding: 15px 20px;
+    }
+
+    /* Contact */
+    .contact-inner {
+        padding: 30px 4%;
+    }
+
+    .contact-inner h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .contact-info span {
+        font-size: 0.95rem;
+    }
+
+    .contact-info p {
+        font-size: 0.85rem;
+    }
+
+    /* Button */
+    .btn {
+        padding: 11px 28px;
+        font-size: 0.9rem;
+    }
+
+    /* Section nav on mobile */
+    .section-nav {
+        gap: 14px;
+        padding: 16px 4% 28px;
+    }
+
+    .section-nav-btn {
+        padding: 9px 22px;
+        font-size: 0.85rem;
+    }
+}
